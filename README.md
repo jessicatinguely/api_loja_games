@@ -3,7 +3,7 @@
 <br />
  
 <div align="center">
-<img src="https://i.imgur.com/w8tTOuT.png" title="banner" /> 
+<img src="https://i.imgur.com/w8tTOuT.png" title="source: imgur.com" /> 
 </div>
  
 <br />
@@ -24,15 +24,15 @@
  
 <br />
  
-A **API Loja de Games** é uma aplicação backend que permite gerenciar **produtos** classificados por **categorias**, típica de um e-commerce de games. Este projeto foi desenvolvido com fins educacionais para praticar conceitos de **API RESTful** com **Java** e **Spring Boot**, aplicando as camadas **Model, Repository e Controller**.
+A **API Loja de Games** é uma aplicação backend que permite gerenciar **produtos** e **categorias**, simulando o funcionamento de uma loja virtual de games.  
+O projeto foi desenvolvido com fins educacionais para praticar conceitos de **API RESTful**, **Spring Boot**, **JPA/Hibernate** e integração com o **MySQL**.
  
-Entre os principais recursos da aplicação, destacam-se:
+Entre os principais recursos que uma loja de games oferece, destacam-se:
  
-1. CRUD completo de **Categorias** e **Produtos**
-2. Associação de **Produtos** a **Categorias** (Relacionamento *One-to-Many*)
-3. Consultas filtradas por **nome**, **plataforma**, **categoria** e **preço**
-4. Validação de dados com **Jakarta Validation**
-5. Integração com **MySQL** via **Spring Data JPA**
+1. Cadastro, listagem, atualização e exclusão de **produtos**
+2. Cadastro e gerenciamento de **categorias**
+3. Associação entre **produto** e **categoria** (relacionamento *One-to-Many*)
+4. Consultas filtradas por **nome**, **plataforma**, **categoria** e **preço**
  
 <br />
  
@@ -40,7 +40,8 @@ Entre os principais recursos da aplicação, destacam-se:
  
 <br />
  
-A API foi desenvolvida em **Java 17** com **Spring Boot 3**, seguindo os princípios da Arquitetura **MVC** e **REST**. Ela disponibiliza endpoints para gerenciamento de **Categoria** e **Produto**, garantindo boas práticas de mapeamento de entidades e consistência nas respostas HTTP.
+A API **Loja de Games** foi desenvolvida utilizando **Java 17** e o **framework Spring Boot 3**, seguindo os princípios da Arquitetura **MVC** e **REST**.  
+Ela oferece endpoints para o gerenciamento dos recursos **Categoria** e **Produto**, com regras de validação e boas práticas de desenvolvimento.
  
 <br />
  
@@ -48,10 +49,10 @@ A API foi desenvolvida em **Java 17** com **Spring Boot 3**, seguindo os princí
  
 <br />
  
-1. Cadastro, listagem, atualização e remoção de **Categorias**
-2. Cadastro, listagem, atualização e remoção de **Produtos**
-3. Busca de produtos por **nome** (*contém*), **plataforma**, **categoria** e por **faixa de preço** (maior/menor que)
-4. Retorno padronizado com `ResponseEntity` e validações com `@Valid`
+1. CRUD completo de **Categorias** e **Produtos**
+2. Consultas filtradas por **nome**, **categoria**, **plataforma** e **preço**
+3. Associação de produtos a categorias (One-to-Many)
+4. Validação de dados com **Jakarta Validation**
  
 <br />
  
@@ -59,7 +60,7 @@ A API foi desenvolvida em **Java 17** com **Spring Boot 3**, seguindo os princí
  
 <br />
  
-O **Diagrama de Classes** abaixo representa as entidades e seus relacionamentos no domínio da aplicação.
+O **Diagrama de Classes** é um modelo visual usado na programação orientada a objetos para representar a estrutura do sistema e seus relacionamentos.
  
 <br />
  
@@ -71,7 +72,7 @@ class Categoria {
   - descricao : String
   - produtos : List<Produto>
 }
- 
+
 class Produto {
   - id : Long
   - nome : String
@@ -84,7 +85,7 @@ class Produto {
   - imagemUrl : String
   - categoria : Categoria
 }
- 
+
 Categoria "1" --> "0..*" Produto : classifica
 ```
  
@@ -94,30 +95,30 @@ Categoria "1" --> "0..*" Produto : classifica
  
 <br />
  
-O **DER (Diagrama Entidade-Relacionamento)** representa de forma visual a estrutura do banco relacional e os relacionamentos.
+O **DER (Diagrama Entidade-Relacionamento)** do projeto **Loja de Games** representa a estrutura do banco de dados relacional e os vínculos entre as tabelas.
  
 <br />
  
 ```mermaid
 erDiagram
     tb_categorias ||--o{ tb_produtos : classifica
- 
+
     tb_categorias {
         bigint id PK
-        varchar(100) tipo
-        varchar(1000) descricao
+        varchar tipo
+        varchar descricao
     }
- 
+
     tb_produtos {
         bigint id PK
-        varchar(100) nome
-        varchar(1000) descricao
-        decimal(10,2) preco
+        varchar nome
+        varchar descricao
+        decimal preco
         int estoque
-        varchar(20) condicao
-        varchar(20) plataforma
+        varchar condicao
+        varchar plataforma
         int garantia_meses
-        varchar(500) imagem_url
+        varchar imagem_url
         bigint categoria_id FK
     }
 ```
@@ -136,7 +137,7 @@ erDiagram
 | **ORM**                       | JPA + Hibernate |
 | **Banco de dados Relacional** | MySQL |
 | **Validação**                 | Jakarta Validation |
-| **Documentação/Testes**       | Insomnia |
+| **Testes e consumo da API**   | Insomnia |
  
 <br />
  
@@ -148,8 +149,8 @@ Para executar o projeto localmente, você precisará:
  
 - [Java JDK 17+](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 - Banco de dados [MySQL](https://dev.mysql.com/downloads/)
-- [STS](https://spring.io/tools) ou qualquer IDE compatível
-- [Insomnia](https://insomnia.rest/download) (ou Postman)
+- [Spring Tool Suite (STS)](https://spring.io/tools)
+- [Insomnia](https://insomnia.rest/download)
  
 <br />
  
@@ -159,85 +160,68 @@ Para executar o projeto localmente, você precisará:
  
 ### 7.1. Importando o Projeto
  
-1. Clone o repositório do Projeto **api_loja_games** para a pasta do *Workspace* do STS
+1. Clone o repositório do Projeto [Loja de Games](https://github.com/jessicatinguely/api_loja_games) dentro da pasta do *Workspace* do STS:
  
 ```bash
 git clone https://github.com/jessicatinguely/api_loja_games.git
 ```
  
 2. **Abra o STS** e selecione a pasta do *Workspace* onde você clonou o repositório
-3. No menu superior do STS, clique em **File 🡲 Import...**
-4. Em **General**, selecione **Existing Projects into Workspace** e clique **Next**
-5. Em **Select root directory**, clique **Browse...** e selecione a pasta do projeto
+3. No menu superior do STS, clique na opção: **File 🡲 Import...**
+4. Na janela **Import**, selecione: **General 🡲 Existing Projects into Workspace** e clique em **Next**
+5. No item **Select root directory**, clique em **Browse...** e selecione a pasta do Workspace onde você clonou o projeto
 6. O STS reconhecerá o projeto automaticamente
-7. Marque o projeto **api_loja_games** em **Projects** e clique **Finish**
+7. Marque o projeto **api_loja_games** e clique em **Finish**
  
 <br />
  
 ### 7.2. Executando o projeto
  
-1. Na guia **Boot Dashboard**, localize o **Projeto api_loja_games**
-2. Selecione o projeto e clique em **Start or Restart** <img src="https://i.imgur.com/wdoZqWP.png" width="4%"/>
+1. Na Guia **Boot Dashboard**, localize o  **Projeto Loja de Games**
+2. Selecione o projeto e clique no botão **Start or Restart** <img src="https://i.imgur.com/wdoZqWP.png" width="4%"/>
 3. Acompanhe a inicialização no console do STS
-4. Verifique se o banco `db_lojagames` foi criado e se as tabelas foram geradas
+4. Verifique se o banco de dados `db_lojagames` foi criado e as tabelas geradas
 5. Utilize o **Insomnia** para testar os endpoints
  
 <br />
  
 > [!TIP]
-> Caso utilize **SpringDoc OpenAPI/Swagger** no futuro, a interface poderá ser acessada em:
-> `http://localhost:8080/swagger-ui/index.html`
+> O script SQL completo está disponível em: **[/sql/loja_games_script.sql](./sql/loja_games_script.sql)**
  
 <br />
  
-## 8. Como Testar a API no Insomnia
+## 8. Como Executar os Testes (Insomnia)
  
-- A coleção com todos os endpoints está na pasta: **[/insomnia/LojaGames_Insomnia.yaml](./insomnia/LojaGames_Insomnia.yaml)**
-- Recomenda-se a seguinte ordem de testes:
-  1. Criar categorias (`POST /categorias`)
-  2. Listar categorias (`GET /categorias`)
-  3. Criar produtos (`POST /produtos`) – referenciando o `id` da categoria
-  4. Consultas por nome, preço, categoria e plataforma
-  5. Atualização e exclusão de registros
+A coleção de requisições está disponível em **[/insomnia/LojaGames_Insomnia.yaml](./insomnia/LojaGames_Insomnia.yaml)**.  
+A organização das requisições está assim:
  
-<br />
+### 📂 Categorias
+- **POST** Criar categoria
+- **GET** Listar todas
+- **GET** Buscar por ID
+- **GET** Buscar por tipo
+- **DEL** Deletar categoria
+- **PUT** Atualizar categoria
  
-## 9. Scripts SQL
- 
-- O script SQL completo (criação e carga inicial) está disponível em: **[/sql/loja_games_script.sql](./sql/loja_games_script.sql)**
-- Banco de dados configurado no `application.properties` para `db_lojagames`
- 
-<br />
- 
-## 10. Endpoints Principais
- 
-**Categorias**
-- `POST /categorias` – criar
-- `GET /categorias` – listar
-- `GET /categorias/{id}` – buscar por id
-- `GET /categorias/tipo/{tipo}` – buscar por tipo (**contém**)
-- `PUT /categorias` – atualizar
-- `DELETE /categorias/{id}` – excluir
- 
-**Produtos**
-- `POST /produtos` – criar
-- `GET /produtos` – listar
-- `GET /produtos/{id}` – buscar por id
-- `GET /produtos/nome/{nome}` – buscar por nome (**contém**)
-- `PUT /produtos` – atualizar
-- `DELETE /produtos/{id}` – excluir
-- `GET /produtos/categoria/{categoriaId}` – filtrar por categoria
-- `GET /produtos/plataforma/{plataforma}` – filtrar por plataforma
-- `GET /produtos/preco_maior/{preco}` – preço acima de
-- `GET /produtos/preco_menor/{preco}` – preço abaixo de
+### 🕹️ Produtos
+- **POST** Criar produto
+- **GET** Listar todos
+- **GET** Buscar por ID
+- **GET** Buscar por nome
+- **GET** Filtrar por categoria
+- **GET** Filtrar por plataforma
+- **GET** Buscar por preço >
+- **GET** Buscar por preço <
+- **PUT** Atualizar produto
+- **DEL** Deletar produto
  
 <br />
  
-## 11. Contribuição
+## 9. Contribuição
  
 <br />
  
-Este repositório é parte de um projeto educacional, mas contribuições são bem-vindas! Caso tenha sugestões, correções ou melhorias, fique à vontade para:
+Este repositório é parte de um projeto educacional, mas contribuições são sempre bem-vindas! Caso tenha sugestões, correções ou melhorias, fique à vontade para:
  
 - Criar uma **issue**
 - Enviar um **pull request**
@@ -245,9 +229,9 @@ Este repositório é parte de um projeto educacional, mas contribuições são b
  
 <br />
  
-## 12. Contato
+## 10. Contato
  
 <br />
  
-Desenvolvido por [**Jessica**](https://github.com/jessicatinguely).  
-Dúvidas, sugestões ou colaborações? Abra uma **issue** neste repositório ou entre em contato pelo GitHub.
+Desenvolvido por [**Jessica**](https://github.com/jessicatinguely)  
+Para dúvidas, sugestões ou colaborações, entre em contato via GitHub ou abra uma issue!
