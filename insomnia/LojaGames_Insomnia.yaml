@@ -1,0 +1,387 @@
+type: collection.insomnia.rest/5.0
+name: LojaGames API
+meta:
+  id: wrk_9bb308f7f72e4fe991c5aa910f0eb125
+  created: 1760724854617
+  modified: 1760724854617
+  description: ""
+collection:
+  - name: Categorias
+    meta:
+      id: fld_4c0df53c712641b49ef142ed572e64c5
+      created: 1760724854619
+      modified: 1760725347135
+      sortKey: -1760724854720
+      description: ""
+    children:
+      - url: http://localhost:8080/categorias
+        name: Criar categoria
+        meta:
+          id: req_d09211c90d3a4424958c558bc27bf3f4
+          created: 1760724854620
+          modified: 1760728572326
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854722
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+              "tipo": "Consoles",
+              "descricao": "Videogames e acessórios"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/categorias
+        name: Listar todas
+        meta:
+          id: req_6ae0f2d427df4895a190d45750fce6c0
+          created: 1760724854621
+          modified: 1760725327056
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854697
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/categorias
+        name: Atualizar categoria
+        meta:
+          id: req_abdce03f389d4080a31e24d355a43e6e
+          created: 1760724854621
+          modified: 1760725212017
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854621
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": 1,
+              "tipo": "Consoles e Portáteis",
+              "descricao": "Consoles, portáteis e acessórios"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/categorias/2
+        name: Buscar por ID
+        meta:
+          id: req_b87952487195464784a1b088afb0f87e
+          created: 1760724854621
+          modified: 1760730696151
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854672
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/categorias/tipo/console
+        name: Buscar por tipo
+        meta:
+          id: req_baca612696ef4e6b90dc50a186935fc8
+          created: 1760724854621
+          modified: 1760725329357
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854647
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/categorias/1
+        name: Deletar categoria
+        meta:
+          id: req_b5a95443926741c1b88667038c2834db
+          created: 1760724854622
+          modified: 1760725217532
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854622
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Produtos
+    meta:
+      id: fld_118f60e5c0004c8db931580ecf22fac8
+      created: 1760724854620
+      modified: 1760724854620
+      sortKey: -1760724854620
+      description: ""
+    children:
+      - url: http://localhost:8080/produtos
+        name: Criar produto
+        meta:
+          id: req_9de83784d4e24a70b2fdbba67f04d919
+          created: 1760724854622
+          modified: 1760733540453
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854724
+        method: POST
+        body:
+          mimeType: application/json
+          text: >-
+            {
+              "nome": "FIFA 23",
+              "descricao": "Jogo de futebol com modo carreira, Ultimate Team e times femininos. Edição completa.",
+              "preco": 299.90,
+              "estoque": 20,
+              "condicao": "NOVO",
+              "plataforma": "PS5",
+              "garantiaMeses": 3,
+              "imagemUrl": "https://ik.imagekit.io/hnkqnvn7cu/FIFA%2023?updatedAt=1760733484600",
+              "categoria": {
+                "id": 2
+              }
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos
+        name: Listar todos
+        meta:
+          id: req_b179b2595dc341249e04bcabb6052dc8
+          created: 1760724854622
+          modified: 1760725289624
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854674
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos
+        name: Atualizar produto
+        meta:
+          id: req_47e8e26408d5472191b920cd996c9df8
+          created: 1760724854623
+          modified: 1760725300156
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854630.25
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": 1,
+              "nome": "Meta Quest 3s Xbox Edition (Bundle)",
+              "descricao": "Versão bundle com controle",
+              "preco": 3799.9,
+              "estoque": 10,
+              "condicao": "LACRADO",
+              "plataforma": "VR",
+              "garantiaMeses": 12,
+              "imagemUrl": "https://ik.imagekit.io/space/meta-3s-01.jpg",
+              "categoria": {
+                "id": 2
+              }
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/1
+        name: Buscar por ID
+        meta:
+          id: req_79eddcfaecd44af89a94fe4137f6d3cd
+          created: 1760724854623
+          modified: 1760725291967
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854649
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/nome/meta
+        name: Buscar por nome
+        meta:
+          id: req_9f7230551be4480e91ea2d9bbbff55a4
+          created: 1760724854623
+          modified: 1760725294599
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854636.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/1
+        name: Deletar produto
+        meta:
+          id: req_cee6adb960434ee283b4966a5c0d14b4
+          created: 1760724854623
+          modified: 1760725306400
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854627.125
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/plataforma/VR
+        name: Filtrar por plataforma
+        meta:
+          id: req_373a68f6ec35490fac5c6aa5d55031f9
+          created: 1760724854624
+          modified: 1760725312149
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854631.8125
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/categoria/2
+        name: Filtrar por categoria
+        meta:
+          id: req_c822a3281d7f4d3bbe4db232b7bd1f7d
+          created: 1760724854624
+          modified: 1760725309724
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854633.375
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/preco_maior/1000
+        name: Buscar por preço >
+        meta:
+          id: req_546f41d2113a402bb1a046439985f141
+          created: 1760728505836
+          modified: 1760728556365
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854631.0312
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/produtos/preco_menor/500
+        name: Buscar por preço <
+        meta:
+          id: req_259a4af880fc49e0a2715386da0184af
+          created: 1760728529796
+          modified: 1760728550199
+          isPrivate: false
+          description: ""
+          sortKey: -1760724854630.6406
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_c0ca427d93875a6118b83bb5f5b565dd068d4386
+    created: 1760724854626
+    modified: 1760724854626
+environments:
+  name: Base Environment
+  meta:
+    id: env_0bb849029fbd4fd09b39e3ca08ade5c0
+    created: 1760724854619
+    modified: 1760724854619
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:8080
