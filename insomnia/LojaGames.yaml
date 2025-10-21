@@ -370,6 +370,209 @@ collection:
             send: true
             store: true
           rebuildPath: true
+  - name: Usuario
+    meta:
+      id: fld_5226b2676a584c1d99dfb4d28d9fb2ef
+      created: 1761064751986
+      modified: 1761064751986
+      sortKey: -1761064751986
+      description: ""
+    children:
+      - url: http://localhost:8080/usuarios/cadastrar
+        name: Cadastrar Usuario
+        meta:
+          id: req_363fb7bf6578405fa72bef79c4ab5bae
+          created: 1761064759008
+          modified: 1761073804020
+          isPrivate: false
+          description: ""
+          sortKey: -1761071709064
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Administrador",
+              "usuario": "admin@email.com.br",
+              "senha": "admin123",
+              "foto": "",
+              "dataNascimento": "2015-05-10"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+            id: pair_020a292dec894240b0c4fffaa6686b20
+          - name: User-Agent
+            value: insomnia/11.6.1
+            id: pair_a8166fc5b5c74701a501817f6bf8984c
+          - id: pair_4d64b66ec9fe41709ce0d90de317fe2c
+            name: ""
+            value: ""
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/usuarios/logar
+        name: Autenticar Usuario
+        meta:
+          id: req_e96436fcbbbb4853878db4ec3e9d74d5
+          created: 1761067838516
+          modified: 1761073181497
+          isPrivate: false
+          description: ""
+          sortKey: -1761071709039
+        method: POST
+        body:
+          mimeType: application/json
+          text: |2-
+             {
+              "usuario": "admin@email.com.br",
+            	"senha": "admin123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/usuarios/all
+        name: Consultar todos os Usuarios
+        meta:
+          id: req_ca67de7fca584ebea5272afed7dd22f6
+          created: 1761067942608
+          modified: 1761071813969
+          isPrivate: false
+          description: ""
+          sortKey: -1761071709014
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+            id: pair_a4ad33de9dcd4ec1913bb124c4a175a2
+          - id: pair_d1ec3b439ddc462aa1f85f04bf781590
+            name: Authorization
+            value: "{% response 'body', 'req_e96436fcbbbb4853878db4ec3e9d74d5',
+              'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/usuarios/2
+        name: Consultar Usuario por Id
+        meta:
+          id: req_3679dc5c6e114fc0b12aa9966bed88e1
+          created: 1761071791804
+          modified: 1761073344675
+          isPrivate: false
+          description: ""
+          sortKey: -1761021331382.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+            id: pair_a4ad33de9dcd4ec1913bb124c4a175a2
+          - id: pair_d1ec3b439ddc462aa1f85f04bf781590
+            name: Authorization
+            value: "{% response 'body', 'req_e96436fcbbbb4853878db4ec3e9d74d5',
+              'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/usuarios/atualizar
+        name: Atualizar Usuario
+        meta:
+          id: req_2b256cbe64a34785acf41bed7929fc5b
+          created: 1761071866339
+          modified: 1761073350853
+          isPrivate: false
+          description: ""
+          sortKey: -1760996142566.75
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            { "id": 2,
+              "nome": "Administrador Atualizada",
+              "usuario": "admin@email.com.br",
+              "senha": "admin123",
+              "foto": "",
+              "dataNascimento": "1992-06-17"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+            id: pair_b7e9fe864364418396d12a6cd4356916
+          - name: User-Agent
+            value: insomnia/11.6.1
+            id: pair_a4ad33de9dcd4ec1913bb124c4a175a2
+          - id: pair_d1ec3b439ddc462aa1f85f04bf781590
+            name: Authorization
+            value: "{% response 'body', 'req_e96436fcbbbb4853878db4ec3e9d74d5',
+              'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/usuarios/2
+        name: Deletar Usuario
+        meta:
+          id: req_200ec4fe042448478b5c6946597479cb
+          created: 1761071924812
+          modified: 1761073369792
+          isPrivate: false
+          description: ""
+          sortKey: -1760996142466.75
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+            id: pair_836ded9fdb1c4c76b31c86198f1a0c92
+          - id: pair_ca37af86edd94e67a01aad977ca3473c
+            name: Authorization
+            value: "{% response 'body', 'req_e96436fcbbbb4853878db4ec3e9d74d5',
+              'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
